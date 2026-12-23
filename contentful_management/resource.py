@@ -280,6 +280,8 @@ class MetadataResource(Resource):
         Attributes for resource creation.
         """
 
+        attributes = dict(attributes)
+
         result = super(MetadataResource, klass).create_attributes(attributes, previous_object)
 
         if '_metadata' in attributes:
@@ -300,6 +302,8 @@ class FieldsResource(Resource):
         """
         Attributes for resource creation.
         """
+
+        attributes = dict(attributes)
 
         if 'fields' not in attributes:
             if previous_object is None:

@@ -361,3 +361,19 @@ class EntryTest(TestCase):
 
         self.assertTrue(entry.is_published)
         self.assertFalse(entry.is_updated)
+
+
+class EntryAttributesTest(TestCase):
+    def test_create_attributes_does_not_modify_the_caller_dict(self):
+        attributes = {
+            'content_type_id': 'cat',
+            '_metadata': {'tags': [{'sys': {'type': 'Link', 'linkType': 'Tag', 'id': 'a'}}]}
+        }
+        original = dict(attributes)
+
+        first = Entry.create_attributes(attributes)
+        second = Entry.create_attributes(attributes)
+
+        self.assertEqual(attributes, original)
+        self.assertEqual(first, second)
+        self.assertEqual(second['metadata'], original['_metadata'])
